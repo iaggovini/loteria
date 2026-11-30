@@ -1,4 +1,4 @@
-import { MODALITIES, DEFAULT_MODALITY } from './config.js';
+import { MODALITIES, DEFAULT_MODALITY, formatNumber } from './config.js';
 import {
   getModality,
   setModality,
@@ -284,11 +284,22 @@ function initCompare() {
     }
 
     const setA = new Set(ra.balls);
+    const setB = new Set(rb.balls);
     const common = rb.balls.filter((n) => setA.has(n));
+    // Bolinhas dos dois concursos; as que se repetem ficam com a cor do jogo.
+    const row = (r, other) => `
+      <div class="compare-row">
+        <span class="compare-label">Concurso ${Number(r.contest)}</span>
+        <div class="mini-balls">${r.balls
+          .map((n) => `<span class="mini-ball${other.has(n) ? ' is-common' : ''}">${formatNumber(n, currentModality)}</span>`)
+          .join('')}</div>
+      </div>`;
 
     out.innerHTML = `
-      <p>Concurso ${ra.contest} vs ${rb.contest}: <strong>${common.length}</strong> dezena(s) em comum.</p>
-      <p>${common.length ? common.map((n) => String(n).padStart(2, '0')).join(', ') : 'Nenhuma dezena repetida entre os dois sorteios.'}</p>
+      <p class="compare-summary">${common.length
+        ? `<strong>${common.length} ${common.length === 1 ? 'dezena se repetiu' : 'dezenas se repetiram'}</strong> entre os concursos ${ra.contest} e ${rb.contest}.`
+        : `Nenhuma dezena se repetiu entre os concursos ${ra.contest} e ${rb.contest}.`}</p>
+      <div class="compare-rows">${row(ra, setB)}${row(rb, setA)}</div>
     `;
   });
 }
@@ -332,6 +343,15 @@ function init() {
     }
     addBetToPool(nums, currentModality.extra ? getSelectedExtra() : undefined);
     goTo('bolao');
+  });
+
+  // Atalho no painel do simulador: usa o nome digitado em "Apostas favoritas", se houver.
+  document.getElementById('btnFavorite')?.addEventListener('click', () => {
+    const input = document.getElementById('favoriteName');
+    const name = input?.value?.trim() || `Aposta ${new Date().toLocaleDateString('pt-BR')}`;
+    const before = document.querySelectorAll('#favoritesList .favorite-item').length;
+    handleFavoriteAction('save', name);
+    if (document.querySelectorAll('#favoritesList .favorite-item').length > before && input) input.value = '';
   });
 
   document.getElementById('loadMoreResults')?.addEventListener('click', async () => {

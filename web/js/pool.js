@@ -311,11 +311,8 @@ function renderSummary() {
   const container = document.getElementById('poolSummary');
   if (!container) return;
 
-  if (!state.bets.length) {
-    container.innerHTML = '';
-    return;
-  }
-
+  // O resumo fica sempre visível ao lado; sem apostas, mostra zeros e uma dica.
+  const empty = !state.bets.length;
   const totalShares =
     state.participants.reduce((s, p) => s + p.shares, 0) || 1;
   const total = state.bets.length * state.betPrice;
@@ -349,7 +346,7 @@ function renderSummary() {
         <span class="summary-lbl">Por cota</span>
       </div>
     </div>
-    ${participantBadges}
+    ${empty ? '<p class="summary-hint">Escolha um modelo ou gere apostas para ver o total.</p>' : participantBadges}
   `;
 }
 

@@ -52,6 +52,10 @@
         <a href="#como-jogar">Ajuda</a>
       </nav>
       <div class="topbar-actions">
+        <button type="button" class="theme-quick" id="themeToggleTop" aria-label="Ativar modo claro" title="Modo claro">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
         <div class="auth-area" id="authArea" aria-live="polite">
           <button type="button" class="btn-auth" id="openAuthDialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Entrar</span></button>
         </div>
@@ -287,7 +291,7 @@
 
           <aside class="sim-panel actions" aria-label="Sua aposta">
             <div class="selection-status">
-              <span class="sim-panel-label">Sua aposta</span>
+              <span class="sim-panel-label">Sua aposta <span class="sim-price" id="simPrice"></span></span>
               <span id="selectionCounter">0 / 6</span>
             </div>
             <div class="progress-track" role="progressbar" aria-label="Progresso da seleção">
@@ -316,11 +320,18 @@
               <button type="button" class="sim-tool" id="btnCopy">Copiar</button>
               <button type="button" class="sim-tool" id="btnShare">Compartilhar</button>
               <button type="button" class="sim-tool" id="btnPrint" title="Imprimir ou salvar em PDF">Imprimir</button>
+              <button type="button" class="sim-tool" id="btnFavorite" title="Salvar nos favoritos">Favoritar</button>
             </div>
           </aside>
         </div>
 
         <div class="conference-box" id="conferenceResult" hidden aria-live="polite"></div>
+
+        <div class="sim-mobilebar" id="simMobileBar" aria-hidden="true">
+          <span class="sim-mobilebar-count"><strong id="simBarCount">0 / 6</strong> <span id="simBarPrice"></span></span>
+          <button type="button" class="sim-mobilebar-btn" data-proxy-click="btnQuickPick" tabindex="-1">Surpresinha</button>
+          <button type="button" class="sim-mobilebar-btn sim-mobilebar-primary" data-proxy-click="btnConference" tabindex="-1">Conferir</button>
+        </div>
       </section>
       <section id="favoritos" class="favorites-section">
         <h2>Apostas favoritas</h2>
@@ -346,6 +357,8 @@
         </div>
         <div class="game-tabs" data-game-tabs data-game-tabs-pool role="group" aria-label="Jogo do bolão"></div>
 
+        <div class="pool-layout">
+        <div class="pool-main">
         <div class="pool-card pool-templates">
           <h3 class="pool-step"><span class="pool-step-num">1</span>Escolha um modelo <small>ou monte do seu jeito nos passos abaixo</small></h3>
           <div class="pool-template-grid">
@@ -433,7 +446,9 @@
           <div id="participantsList"></div>
         </div>
 
-        <div class="pool-card">
+        <div id="poolConference" class="pool-conference" hidden aria-live="polite"></div>
+        </div>
+        <aside class="pool-card pool-side" aria-label="Resumo do bolão">
           <h3 class="pool-step"><span class="pool-step-num">5</span>Resumo e envio</h3>
           <div id="poolSummary" class="pool-summary" aria-live="polite"></div>
           <div class="pool-footer-actions">
@@ -442,7 +457,7 @@
           <button type="button" class="pool-btn-tool" id="btnCopyPool">Copiar lista</button>
           <button type="button" class="pool-btn-tool" id="btnPrintPool">Imprimir</button>
         </div>
-          <div id="poolConference" class="pool-conference" hidden aria-live="polite"></div>
+        </aside>
         </div>
       </section>
     </div>

@@ -1,4 +1,4 @@
-import { formatNumber, getPrizeLabel, getExtraPrizeLabel, findPrizeTier } from './config.js';
+import { formatNumber, formatMoney, getPrizeLabel, getExtraPrizeLabel, findPrizeTier } from './config.js';
 import { loadSelection, loadSelectionExtra, saveSelection } from './storage.js';
 import { showToast } from './ui.js';
 import { getLatestResult } from './results.js';
@@ -19,8 +19,12 @@ export function initSimulator(mod, callbacks) {
     progress: document.getElementById('selectionProgress'),
     conference: document.getElementById('conferenceResult'),
     desc: document.getElementById('simulatorDesc'),
-    extraWrap: document.getElementById('extraGrid')
+    extraWrap: document.getElementById('extraGrid'),
+    price: document.getElementById('simPrice'),
+    barCount: document.getElementById('simBarCount'),
+    barPrice: document.getElementById('simBarPrice')
   });
+  initMobileBar();
 
   if (els.desc) {
     els.desc.textContent = modality.description;
@@ -31,6 +35,27 @@ export function initSimulator(mod, callbacks) {
   buildGrid();
   buildExtraSection();
   updateUI();
+}
+
+// Celular: enquanto o painel "Sua aposta" está abaixo da tela (o volante da
+// Lotomania é comprido), uma barrinha fixa embaixo mostra o contador e os
+// botões Surpresinha e Conferir.
+function initMobileBar() {
+  const bar = document.getElementById('simMobileBar');
+  // Observa o botão "Gerar surpresinha": enquanto ele não aparece, a barra ajuda.
+  const panel = document.querySelector('.sim-panel .sim-group-main') || document.querySelector('.sim-panel');
+  if (!bar || !panel || !('IntersectionObserver' in window)) return;
+
+  bar.querySelectorAll('[data-proxy-click]').forEach((btn) => {
+    btn.addEventListener('click', () => document.getElementById(btn.dataset.proxyClick)?.click());
+  });
+
+  const observer = new IntersectionObserver(([entry]) => {
+    const below = !entry.isIntersecting && entry.boundingClientRect.top > 0;
+    bar.classList.toggle('is-visible', below);
+    document.body.classList.toggle('has-sim-bar', below);
+  });
+  observer.observe(panel);
 }
 
 function bindActions(callbacks) {
@@ -216,9 +241,13 @@ function updateUI() {
     }
   }
 
-  if (els.counter) {
-    els.counter.textContent = `${selected.size} / ${modality.pick}`;
-  }
+  const count = `${selected.size} / ${modality.pick}`;
+  if (els.counter) els.counter.textContent = count;
+  if (els.barCount) els.barCount.textContent = count;
+  // Preço oficial da aposta simples (config.js).
+  const price = modality.price ? formatMoney(modality.price) : '';
+  if (els.price) els.price.textContent = price;
+  if (els.barPrice) els.barPrice.textContent = price;
 
   if (els.progress) {
     const pct = (selected.size / modality.pick) * 100;

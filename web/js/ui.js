@@ -58,23 +58,27 @@ function initAutoHideHeader(nav) {
   header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 }
 
+// Dois botões de tema: o do topo (sol/lua) e o do rodapé (texto).
 export function initThemeToggle(onChange) {
-  const btn = document.getElementById('themeToggle');
+  const buttons = ['themeToggle', 'themeToggleTop'].map((id) => document.getElementById(id)).filter(Boolean);
   const text = document.getElementById('themeToggleLabel');
-  if (!btn) return;
+  if (!buttons.length) return;
   const sync = (theme) => {
     const label = theme === 'dark' ? 'Modo claro' : 'Modo escuro';
     if (text) text.textContent = label;
-    btn.setAttribute('aria-label', `Ativar ${label.toLowerCase()}`);
+    buttons.forEach((btn) => {
+      btn.setAttribute('aria-label', `Ativar ${label.toLowerCase()}`);
+      if (btn.id === 'themeToggleTop') btn.title = label;
+    });
   };
   sync(document.documentElement.getAttribute('data-theme') || 'dark');
 
-  btn.addEventListener('click', () => {
+  buttons.forEach((btn) => btn.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme') || 'dark';
     const next = current === 'dark' ? 'light' : 'dark';
     onChange(next);
     sync(next);
-  });
+  }));
 }
 
 // ---------------------------------------------------------------------------
