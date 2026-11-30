@@ -3310,3 +3310,89 @@ select { border-radius: 10px; background: var(--surface); border-color: var(--bo
 @media (max-width: 600px) {
   .pool-section .pool-card { padding: 16px; }
 }
+
+/* =========================================================
+   Topo (rodada 5): faixa de prêmios, menu enxuto com
+   sublinhado e "Entrar" discreto
+   ========================================================= */
+.prize-strip {
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+.prize-strip[hidden] { display: none; }
+.prize-strip-inner {
+  display: flex;
+  align-items: center;
+  gap: 4px 20px;
+  min-height: 34px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.prize-strip-inner::-webkit-scrollbar { display: none; }
+.prize-strip-loading { color: var(--muted); font-size: 0.8rem; }
+.prize-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.prize-chip .pill-dot { width: 7px; height: 7px; }
+.prize-chip strong { color: var(--text); font-weight: 700; }
+.prize-chip:hover { color: var(--text); }
+.prize-chip:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.prize-chip:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+
+/* "Entrar" como texto com ícone: só "Montar aposta" tem cara de botão */
+.topbar .btn-auth {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text);
+}
+.topbar .btn-auth:hover { background: var(--surface-2); }
+
+/* Menu no computador: tela atual sublinhada na base do topo */
+@media (min-width: 961px) {
+  .site-header nav { align-self: stretch; gap: 8px; }
+  .site-header nav a,
+  .site-header nav a:hover,
+  .site-header nav a.active {
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 0 -2px 0 transparent;
+    font-size: 0.92rem;
+  }
+  .site-header nav a:hover { color: var(--text); }
+  .site-header nav a.active { color: var(--text); box-shadow: inset 0 -2px 0 var(--primary); }
+}
+/* Com menos itens, o botão "Montar aposta" cabe até 961px */
+@media (min-width: 961px) and (max-width: 1100px) {
+  .btn-cta { display: inline-flex; }
+}
+@media (max-width: 960px) {
+  .site-header nav a.active { box-shadow: inset 3px 0 0 var(--primary); }
+}
+@media (max-width: 480px) {
+  .topbar .btn-auth { padding: 0 10px; }
+}
+@media print {
+  .prize-strip { display: none !important; }
+}
+.prize-strip-inner.has-more {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}

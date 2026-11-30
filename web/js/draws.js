@@ -72,6 +72,53 @@ function lastResultHtml(data) {
     <div class="mini-balls" aria-label="${escapeHtml(`Dezenas do concurso ${data.contest}: ${data.balls.join(', ')}`)}">${data.balls.map(ball).join('')}${trevos}</div>`;
 }
 
+// "R$ 88 mi", "R$ 1,2 bi", "R$ 600 mil" — curto para caber na faixa do topo.
+function formatPrizeShort(value) {
+  const v = Number(value);
+  if (!Number.isFinite(v) || v <= 0) return null;
+  const n = (x) => x.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+  if (v >= 1e9) return `R$ ${n(v / 1e9)} bi`;
+  if (v >= 1e6) return `R$ ${n(v / 1e6)} mi`;
+  if (v >= 1e3) return `R$ ${n(v / 1e3)} mil`;
+  return `R$ ${n(v)}`;
+}
+
+// Faixa fina no topo com o próximo prêmio de cada jogo (o mais próximo primeiro).
+function renderPrizeStrip() {
+  const box = $('prizeStrip');
+  if (!box) return;
+  const items = Object.values(latestByModality)
+    .filter((d) => d && MODALITIES[d.modalityId] && formatPrizeShort(d.nextPrize))
+    .map((d) => ({ d, instant: drawInstant(d.nextDate) }))
+    .sort((a, b) => (a.instant?.getTime() ?? Infinity) - (b.instant?.getTime() ?? Infinity)
+      || Number(b.d.nextPrize) - Number(a.d.nextPrize));
+  if (!items.length) {
+    box.closest('.prize-strip')?.setAttribute('hidden', '');
+    return;
+  }
+  box.innerHTML = items.map(({ d, instant }) => {
+    const mod = MODALITIES[d.modalityId];
+    // Quase todo sorteio é às 21h: o horário só aparece quando é outro (domingo, 11h).
+    const hour = instant && drawHourLabel(instant) !== `${DRAW_HOUR}h` ? ` ${drawHourLabel(instant)}` : '';
+    const when = instant ? `${dayLabel(instant).toLowerCase()}${hour}` : '';
+    return `<button type="button" class="prize-chip" data-accent="${mod.id}" data-show-results="${mod.id}" title="Ver resultados da ${escapeHtml(mod.name)}">
+      <span class="pill-dot"></span>${escapeHtml(mod.name)} <strong>${formatPrizeShort(d.nextPrize)}</strong>${when ? ` <span class="prize-chip-when">${escapeHtml(when)}</span>` : ''}
+    </button>`;
+  }).join('');
+  markStripOverflow();
+  window.removeEventListener('resize', markStripOverflow);
+  window.addEventListener('resize', markStripOverflow, { passive: true });
+  box.addEventListener('scroll', markStripOverflow, { passive: true });
+}
+
+// Esmaece a ponta da faixa quando ainda há prêmios escondidos à direita.
+function markStripOverflow() {
+  const box = $('prizeStrip');
+  if (!box) return;
+  const more = box.scrollWidth - box.clientWidth - box.scrollLeft > 4;
+  box.classList.toggle('has-more', more);
+}
+
 // Retorna o jogo mostrado no destaque (ele não se repete na grade abaixo).
 function renderHeroJackpot() {
   const box = $('heroJackpot');
@@ -182,6 +229,7 @@ export async function initDraws({ onSelect, onPool, onResults } = {}) {
   settled.forEach((r, i) => { if (r.status === 'fulfilled') latestByModality[ids[i]] = r.value; });
 
   renderCards(renderHeroJackpot());
+  renderPrizeStrip();
   updateCountdowns();
   clearInterval(timer);
   timer = setInterval(updateCountdowns, 30000);

@@ -3,6 +3,7 @@ import { showToast } from './ui.js';
 import { openAccount, closeAccount } from './account.js';
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const USER_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 let client;
 let mode = 'signin';
 
@@ -221,7 +222,7 @@ function renderUser(user) {
     closeAccount();
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'btn-auth'; button.id = 'openAuthDialog';
-    button.textContent = 'Entrar';
+    button.innerHTML = `${USER_ICON}<span>Entrar</span>`;
     button.addEventListener('click', openDialog);
     area.append(button);
     return;
