@@ -132,21 +132,37 @@ export async function fetchContestsCached(modalityId, numbers, onProgress) {
   return found.sort((a, b) => b.contest - a.contest);
 }
 
+// ---------------------------------------------------------------------------
+// Fila de pedidos à Caixa. O serviço recusa quando chegam muitos pedidos de
+// uma vez (o navegador mostra isso como erro de CORS). Todas as telas passam
+// por esta fila, que deixa no máximo MAX_PARALLEL pedidos em andamento.
+// ---------------------------------------------------------------------------
+const MAX_PARALLEL = 3;
+let running = 0;
+const waiting = [];
+
+async function caixaJson(path) {
+  // Quem termina passa a vaga direto para o próximo da fila.
+  if (running >= MAX_PARALLEL) await new Promise((resolve) => waiting.push(resolve));
+  else running += 1;
+  try {
+    const response = await fetch(`${API_BASE}/${path}`, { headers: HEADERS });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
+  } finally {
+    const next = waiting.shift();
+    if (next) next();
+    else running -= 1;
+  }
+}
+
 export async function fetchContest(modalityId, contestNumber) {
-  const mod = MODALITIES[modalityId];
-  const url = `${API_BASE}/${mod.apiPath}/${contestNumber}`;
-  const response = await fetch(url, { headers: HEADERS });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const data = await response.json();
+  const data = await caixaJson(`${MODALITIES[modalityId].apiPath}/${contestNumber}`);
   return normalizeContest(data, modalityId);
 }
 
 export async function fetchLatest(modalityId) {
-  const mod = MODALITIES[modalityId];
-  const url = `${API_BASE}/${mod.apiPath}`;
-  const response = await fetch(url, { headers: HEADERS });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const data = await response.json();
+  const data = await caixaJson(MODALITIES[modalityId].apiPath);
   return normalizeContest(data, modalityId);
 }
 

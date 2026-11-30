@@ -1,4 +1,4 @@
-const CACHE = 'loteria-v25';
+const CACHE = 'loteria-v26';
 const ASSETS = [
   './',
   './index.html',
