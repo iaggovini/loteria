@@ -72,13 +72,14 @@ function lastResultHtml(data) {
     <div class="mini-balls" aria-label="${escapeHtml(`Dezenas do concurso ${data.contest}: ${data.balls.join(', ')}`)}">${data.balls.map(ball).join('')}${trevos}</div>`;
 }
 
+// Retorna o jogo mostrado no destaque (ele não se repete na grade abaixo).
 function renderHeroJackpot() {
   const box = $('heroJackpot');
-  if (!box) return;
+  if (!box) return null;
   const best = Object.values(latestByModality)
     .filter((d) => d && formatPrize(d.nextPrize))
     .sort((a, b) => Number(b.nextPrize) - Number(a.nextPrize))[0];
-  if (!best) return;
+  if (!best) return null;
   const mod = MODALITIES[best.modalityId];
   const instant = drawInstant(best.nextDate);
   box.dataset.accent = mod.id;
@@ -88,14 +89,16 @@ function renderHeroJackpot() {
     <p class="jackpot-value">${formatPrize(best.nextPrize)}</p>
     <p class="jackpot-date">${instant ? `Sorteio ${dayLabel(instant).toLowerCase()}, às ${drawHourLabel(instant)}` : ''}${best.accumulated ? ' <span class="draw-badge">Acumulou</span>' : ''}</p>
     <p class="jackpot-countdown" data-countdown="${escapeHtml(best.nextDate)}"></p>
+    <div class="jackpot-last">${lastResultHtml(best)}</div>
     <div class="jackpot-actions">
       <button type="button" class="jackpot-primary" data-select-modality="${mod.id}">Simular aposta</button>
       <button type="button" class="jackpot-secondary" data-pool-modality="${mod.id}">Montar bolão</button>
     </div>`;
   box.hidden = false;
+  return mod.id;
 }
 
-function renderCards() {
+function renderCards(featuredId) {
   const grid = $('drawCards');
   if (!grid) return;
   const cards = [...grid.querySelectorAll('[data-draw-card]')];
@@ -125,15 +128,25 @@ function renderCards() {
       <p class="draw-countdown" data-countdown="${escapeHtml(data.nextDate)}"></p>`;
   });
 
-  // Ordena pelo próximo sorteio; no mesmo dia, o maior prêmio primeiro.
+  // O jogo do destaque não se repete. A Mega-Sena (a mais procurada) vem
+  // primeiro; as outras seguem pelo próximo sorteio e, no mesmo dia, pelo prêmio.
+  cards.forEach((card) => { card.hidden = card.dataset.drawCard === featuredId; });
   cards
+    .filter((card) => !card.hidden)
     .map((card) => {
       const data = latestByModality[card.dataset.drawCard];
       const t = data ? drawInstant(data.nextDate)?.getTime() : null;
-      return { card, t: t ?? Infinity, prize: Number(data?.nextPrize) || 0 };
+      const first = card.dataset.drawCard === 'megasena' ? 0 : 1;
+      return { card, first, t: t ?? Infinity, prize: Number(data?.nextPrize) || 0 };
     })
-    .sort((a, b) => a.t - b.t || b.prize - a.prize)
-    .forEach(({ card }) => grid.appendChild(card));
+    .sort((a, b) => a.first - b.first || a.t - b.t || b.prize - a.prize)
+    .forEach(({ card }, i) => {
+      // Os dois primeiros ficam largos; com 5 cartões a grade fecha sem buracos.
+      card.classList.toggle('draw-card-wide', i < 2);
+      grid.appendChild(card);
+    });
+  cards.filter((card) => card.hidden).forEach((card) => grid.appendChild(card));
+  grid.dataset.count = String(cards.filter((card) => !card.hidden).length);
 }
 
 function updateCountdowns() {
@@ -168,8 +181,7 @@ export async function initDraws({ onSelect, onPool, onResults } = {}) {
   latestByModality = {};
   settled.forEach((r, i) => { if (r.status === 'fulfilled') latestByModality[ids[i]] = r.value; });
 
-  renderHeroJackpot();
-  renderCards();
+  renderCards(renderHeroJackpot());
   updateCountdowns();
   clearInterval(timer);
   timer = setInterval(updateCountdowns, 30000);

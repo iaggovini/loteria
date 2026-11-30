@@ -91,7 +91,6 @@
               <p class="draw-meta"><span>Carregando…</span></p>
             </div>
             <div class="draw-last" data-draw-last="megasena"></div>
-            <p class="draw-rule">6 números de 01 a 60 <span>Ter e qui 21h · dom 11h</span></p>
             <div class="draw-actions">
               <button type="button" class="btn-draw-primary" data-select-modality="megasena">Simular</button>
               <button type="button" class="btn-draw-secondary" data-pool-modality="megasena">Montar bolão</button>
@@ -108,7 +107,6 @@
               <p class="draw-meta"><span>Carregando…</span></p>
             </div>
             <div class="draw-last" data-draw-last="lotofacil"></div>
-            <p class="draw-rule">15 números de 01 a 25 <span>Seg a sex 21h · dom 11h</span></p>
             <div class="draw-actions">
               <button type="button" class="btn-draw-primary" data-select-modality="lotofacil">Simular</button>
               <button type="button" class="btn-draw-secondary" data-pool-modality="lotofacil">Montar bolão</button>
@@ -125,7 +123,6 @@
               <p class="draw-meta"><span>Carregando…</span></p>
             </div>
             <div class="draw-last" data-draw-last="quina"></div>
-            <p class="draw-rule">5 números de 01 a 80 <span>Seg a sex 21h · dom 11h</span></p>
             <div class="draw-actions">
               <button type="button" class="btn-draw-primary" data-select-modality="quina">Simular</button>
               <button type="button" class="btn-draw-secondary" data-pool-modality="quina">Montar bolão</button>
@@ -142,7 +139,6 @@
               <p class="draw-meta"><span>Carregando…</span></p>
             </div>
             <div class="draw-last" data-draw-last="lotomania"></div>
-            <p class="draw-rule">50 números de 00 a 99, saem 20 <span>Seg, qua e sex 21h</span></p>
             <div class="draw-actions">
               <button type="button" class="btn-draw-primary" data-select-modality="lotomania">Simular</button>
               <button type="button" class="btn-draw-secondary" data-pool-modality="lotomania">Montar bolão</button>
@@ -159,7 +155,6 @@
               <p class="draw-meta"><span>Carregando…</span></p>
             </div>
             <div class="draw-last" data-draw-last="duplasena"></div>
-            <p class="draw-rule">6 números de 01 a 50, dois sorteios <span>Seg, qua e sex 21h</span></p>
             <div class="draw-actions">
               <button type="button" class="btn-draw-primary" data-select-modality="duplasena">Simular</button>
               <button type="button" class="btn-draw-secondary" data-pool-modality="duplasena">Montar bolão</button>
@@ -176,7 +171,6 @@
               <p class="draw-meta"><span>Carregando…</span></p>
             </div>
             <div class="draw-last" data-draw-last="maismilionaria"></div>
-            <p class="draw-rule">6 números de 01 a 50 e 2 trevos <span>Qua e sex 21h</span></p>
             <div class="draw-actions">
               <button type="button" class="btn-draw-primary" data-select-modality="maismilionaria">Simular</button>
               <button type="button" class="btn-draw-secondary" data-pool-modality="maismilionaria">Montar bolão</button>
@@ -234,11 +228,10 @@
         <div class="section-head">
           <h2>Últimos resultados</h2>
           <div class="section-actions">
-            <label class="modality-label" for="modalitySelect">Jogo</label>
-            <select id="modalitySelect" aria-label="Modalidade da loteria"></select>
             <button type="button" class="btn-secondary" id="btnRefreshResults">Atualizar</button>
           </div>
         </div>
+        <div class="game-tabs" data-game-tabs role="group" aria-label="Escolha o jogo"></div>
         <p class="badge-source" id="dataSourceBadge"></p>
         <div class="next-draw" id="nextDrawInfo" aria-live="polite"></div>
         <div class="cards" id="resultsCards" aria-live="polite"></div>
@@ -284,6 +277,7 @@
             <p class="section-lead" id="simulatorDesc"></p>
           </div>
         </div>
+        <div class="game-tabs" data-game-tabs role="group" aria-label="Escolha o jogo"></div>
 
         <div class="sim-layout">
           <div class="sim-slip">
@@ -344,10 +338,15 @@
 
     <div class="view" data-view="bolao" hidden>
       <section id="bolao" class="pool-section">
-        <h2>Gerenciador de Bolão</h2>
-        <p class="section-lead">Monte o bolão, cadastre participantes e cotas e compartilhe a lista no WhatsApp.</p>
+        <div class="section-head">
+          <div>
+            <h2>Gerenciador de Bolão</h2>
+            <p class="section-lead">Monte o bolão, cadastre participantes e cotas e compartilhe a lista no WhatsApp.</p>
+          </div>
+        </div>
+        <div class="game-tabs" data-game-tabs data-game-tabs-pool role="group" aria-label="Jogo do bolão"></div>
 
-        <div class="pool-templates">
+        <div class="pool-card pool-templates">
           <h3 class="pool-step"><span class="pool-step-num">1</span>Escolha um modelo <small>ou monte do seu jeito nos passos abaixo</small></h3>
           <div class="pool-template-grid">
             <button type="button" class="pool-template-card" data-template="casal">
@@ -383,8 +382,9 @@
           </div>
         </div>
 
-        <h3 class="pool-step"><span class="pool-step-num">2</span>Dados do bolão</h3>
-        <div class="pool-config">
+        <div class="pool-card">
+          <h3 class="pool-step"><span class="pool-step-num">2</span>Dados do bolão</h3>
+          <div class="pool-config">
           <div class="pool-config-grid">
             <label class="field-label">
               Nome do bolão
@@ -404,9 +404,11 @@
             </label>
           </div>
         </div>
+        </div>
 
-        <h3 class="pool-step"><span class="pool-step-num">3</span>Apostas <small>gere surpresinhas aqui ou inclua pelo simulador</small></h3>
-        <div class="pool-gen-bar">
+        <div class="pool-card">
+          <h3 class="pool-step"><span class="pool-step-num">3</span>Apostas <small>gere surpresinhas aqui ou inclua pelo simulador</small></h3>
+          <div class="pool-gen-bar">
           <div class="pool-gen-row">
             <span>Gerar</span>
             <input type="number" id="poolGenCount" value="5" min="1" max="30"
@@ -416,10 +418,10 @@
           </div>
           <button type="button" class="btn-secondary" id="btnClearPool">Limpar apostas</button>
         </div>
+          <div id="poolBetsList"></div>
+        </div>
 
-        <div id="poolBetsList"></div>
-
-        <div class="pool-participants-block">
+        <div class="pool-card pool-participants-block">
           <h3 class="pool-step"><span class="pool-step-num">4</span>Participantes e cotas</h3>
           <div class="participant-form">
             <input type="text" id="participantName" placeholder="Nome do participante"
@@ -431,17 +433,17 @@
           <div id="participantsList"></div>
         </div>
 
-        <h3 class="pool-step"><span class="pool-step-num">5</span>Resumo e envio</h3>
-        <div id="poolSummary" class="pool-summary" aria-live="polite"></div>
-
-        <div class="pool-footer-actions">
+        <div class="pool-card">
+          <h3 class="pool-step"><span class="pool-step-num">5</span>Resumo e envio</h3>
+          <div id="poolSummary" class="pool-summary" aria-live="polite"></div>
+          <div class="pool-footer-actions">
           <button type="button" class="pool-btn-primary" id="btnConferPool">Conferir bolão</button>
           <button type="button" class="pool-btn-whatsapp" id="btnSharePool"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>Enviar no WhatsApp</button>
           <button type="button" class="pool-btn-tool" id="btnCopyPool">Copiar lista</button>
           <button type="button" class="pool-btn-tool" id="btnPrintPool">Imprimir</button>
         </div>
-
-        <div id="poolConference" class="pool-conference" hidden aria-live="polite"></div>
+          <div id="poolConference" class="pool-conference" hidden aria-live="polite"></div>
+        </div>
       </section>
     </div>
 

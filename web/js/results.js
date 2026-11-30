@@ -74,20 +74,21 @@ export async function refreshResults() {
   }
 }
 
-function updateNextDraw(el, latest) {
-  if (!el || !latest) {
-    if (el) el.textContent = '';
-    return;
-  }
+// O próximo sorteio agora fica dentro do card do concurso mais recente.
+function updateNextDraw(el) {
+  if (el) el.textContent = '';
+}
 
-  const prize = latest.nextPrize != null ? formatMoney(latest.nextPrize) : '—';
-
-  el.innerHTML = `
-    <strong>Próximo sorteio</strong>
-    <span>Concurso ${escapeHtml(latest.nextContest ?? '—')} · ${escapeHtml(latest.nextDate || 'data a confirmar')}</span>
-    <span>Prêmio estimado: ${prize}</span>
-    <a href="https://loterias.caixa.gov.br/Paginas/default.aspx" target="_blank" rel="noopener noreferrer">Site oficial Caixa ↗</a>
-  `;
+function nextDrawHtml(latest) {
+  if (!latest.nextContest && !latest.nextDate) return '';
+  const prize = latest.nextPrize != null ? formatMoney(latest.nextPrize) : 'a divulgar';
+  return `
+    <div class="result-next">
+      <p class="result-next-label">Próximo sorteio</p>
+      <p class="result-next-prize">${prize}</p>
+      <p class="result-next-meta">Concurso ${escapeHtml(latest.nextContest ?? '—')} · ${escapeHtml(latest.nextDate || 'data a confirmar')}</p>
+      <a href="https://loterias.caixa.gov.br/Paginas/default.aspx" target="_blank" rel="noopener noreferrer">Apostar no site oficial da Caixa ↗</a>
+    </div>`;
 }
 
 function renderCards(container) {
@@ -123,7 +124,9 @@ function renderCards(container) {
         <strong>Concurso ${escapeHtml(result.contest)}</strong>
         <time datetime="${isoDate(result.date)}">${escapeHtml(result.date)}</time>
       </div>
-      ${result.accumulated ? '<span class="badge badge-accumulated">Acumulou</span>' : ''}
+      ${result.accumulated
+        ? '<span class="badge badge-accumulated">Acumulou</span>'
+        : '<span class="badge badge-winner">Teve ganhador</span>'}
       ${result.balls2 ? '<p class="result-draw-label">1º sorteio</p>' : ''}
       <div class="balls" aria-label="Dezenas sorteadas">
         ${result.balls
@@ -135,6 +138,7 @@ function renderCards(container) {
       </div>
       ${secondDraw}
       ${trevos}
+      ${featured ? nextDrawHtml(result) : ''}
       ${featured ? featuredDetails(result) : ''}
     `;
     container.appendChild(card);

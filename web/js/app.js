@@ -43,23 +43,46 @@ import { savePoolRaw } from './storage.js';
 
 let currentModality = MODALITIES[getModality()] || MODALITIES[DEFAULT_MODALITY];
 
-function initModalitySelector() {
-  const select = document.getElementById('modalitySelect');
-  if (!select) return;
-
-  select.innerHTML = Object.values(MODALITIES)
+// Abas de jogo (Resultados, Simulador e Bolão): todas mostram o mesmo jogo.
+function initGameTabs() {
+  const html = Object.values(MODALITIES)
     .map(
       (m) =>
-        `<option value="${m.id}" ${m.id === currentModality.id ? 'selected' : ''}>${m.name}</option>`
+        `<button type="button" class="game-tab" data-accent="${m.id}" data-game-tab="${m.id}" aria-pressed="false"><span class="pill-dot"></span>${m.name}</button>`
     )
     .join('');
+  document.querySelectorAll('[data-game-tabs]').forEach((box) => {
+    box.innerHTML = html;
+  });
+  syncGameTabs();
 
-  select.addEventListener('change', () => {
-    const id = select.value;
-    if (!MODALITIES[id]) return;
-    currentModality = MODALITIES[id];
-    setModality(id);
-    onModalityChange();
+  document.addEventListener('click', async (event) => {
+    const tab = event.target.closest('[data-game-tab]');
+    if (!tab) return;
+    const id = tab.dataset.gameTab;
+    if (!MODALITIES[id] || id === currentModality.id) return;
+    // No bolão, trocar de jogo apaga as apostas: confirma antes.
+    if (tab.closest('[data-game-tabs-pool]') && getPoolBetCount() > 0) {
+      const ok = await showConfirm(
+        `Seu bolão atual de ${currentModality.name} tem apostas. Trocar para ${MODALITIES[id].name} vai apagá-las.`,
+        { title: 'Trocar o jogo do bolão?', confirmText: 'Trocar e apagar', danger: true }
+      );
+      if (!ok) return;
+    }
+    changeModality(id);
+  });
+}
+
+function syncGameTabs() {
+  document.querySelectorAll('[data-game-tab]').forEach((tab) => {
+    tab.setAttribute('aria-pressed', String(tab.dataset.gameTab === currentModality.id));
+  });
+  // Deixa a aba escolhida visível quando a faixa rola de lado (celular).
+  document.querySelectorAll('[data-game-tabs]').forEach((box) => {
+    const active = box.querySelector('[aria-pressed="true"]');
+    if (active && box.scrollWidth > box.clientWidth) {
+      box.scrollLeft = active.offsetLeft - (box.clientWidth - active.offsetWidth) / 2;
+    }
   });
 }
 
@@ -72,6 +95,7 @@ function applyAccent() {
 
 function onModalityChange() {
   applyAccent();
+  syncGameTabs();
   switchModality(currentModality);
   switchPoolModality(currentModality);
   clearCompare();
@@ -121,8 +145,6 @@ function renderRules(mod) {
 
 function changeModality(id) {
   if (!MODALITIES[id] || id === currentModality.id) return;
-  const select = document.getElementById('modalitySelect');
-  if (select) select.value = id;
   currentModality = MODALITIES[id];
   setModality(id);
   onModalityChange();
@@ -285,7 +307,7 @@ function init() {
     document.getElementById('authArea')?.replaceChildren();
   });
 
-  initModalitySelector();
+  initGameTabs();
   applyAccent();
   initModalityShortcuts();
   renderRules(currentModality);

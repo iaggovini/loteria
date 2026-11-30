@@ -3169,3 +3169,144 @@ select { border-radius: 10px; background: var(--surface); border-color: var(--bo
   .simulador .number-btn { aspect-ratio: auto; min-height: 40px; border-radius: 10px; font-size: 0.85rem; }
 }
 
+
+/* =========================================================
+   Organização das telas (rodada 4): abas de jogo, início
+   sem repetição, resultados alinhados e bolão em caixas
+   ========================================================= */
+
+/* ---------- Abas de jogo (Resultados, Simulador e Bolão) ---------- */
+.game-tabs {
+  display: flex;
+  gap: 8px;
+  margin: -4px 0 24px;
+  padding: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.game-tabs::-webkit-scrollbar { display: none; }
+.game-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.game-tab:hover { color: var(--text); border-color: var(--border-strong); }
+.game-tab[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  color: var(--text);
+}
+.game-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Início ---------- */
+.hero { padding-bottom: 0; margin-bottom: 56px; }
+.hero .hero-jackpot .jackpot-last {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.hero .hero-jackpot .draw-last-label { margin: 0 0 8px; color: var(--muted); font-size: 0.78rem; }
+
+/* Grade dos próximos sorteios: com 5 cartões, 2 largos em cima e 3 embaixo */
+.draw-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.draw-grid > .draw-card { grid-column: span 2; min-width: 0; }
+.draw-grid[data-count="5"] > .draw-card-wide { grid-column: span 3; }
+.draw-card[hidden] { display: none; }
+
+@media (max-width: 960px) {
+  .draw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .draw-grid > .draw-card,
+  .draw-grid[data-count="5"] > .draw-card-wide { grid-column: auto; }
+  .draw-grid[data-count="5"] > .draw-card:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .hero { margin-bottom: 40px; }
+  .draw-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .draw-grid[data-count="5"] > .draw-card:first-child { grid-column: auto; }
+  .draw-card { gap: 12px; padding: 16px; }
+  .draw-card .draw-prize { font-size: 1.5rem; }
+  .draw-last { padding-top: 12px; }
+  .draw-card .mini-ball,
+  .hero-jackpot .mini-ball { width: 25px; height: 25px; font-size: 0.68rem; }
+  .draw-actions button { min-height: 40px; }
+  .tool-card { padding: 18px; }
+  .tool-icon { width: 38px; height: 38px; margin-bottom: 4px; }
+}
+
+/* ---------- Resultados ---------- */
+#nextDrawInfo:empty { display: none; }
+.badge-winner {
+  background: color-mix(in srgb, var(--success) 16%, transparent);
+  color: color-mix(in srgb, var(--success) 70%, var(--text));
+}
+#resultados .result-featured .badge-winner {
+  font-weight: 800;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+[data-theme] #resultsCards .result-card:not(.result-featured) .badge-winner {
+  margin: 0 0 8px;
+  padding: 0;
+  background: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.result-next {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+.result-next p { margin: 0; }
+.result-next-label { color: var(--muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.result-next-prize { margin-top: 4px !important; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.result-next-meta { margin-top: 2px !important; color: var(--muted); font-size: 0.9rem; }
+.result-next a { display: inline-block; margin-top: 10px; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
+.result-next a:hover { text-decoration: underline; }
+
+/* Estatísticas: "Mais sorteadas" à esquerda, as outras duas empilhadas à direita */
+@media (min-width: 901px) {
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .stats-grid > .stat-block:first-child { grid-row: 1 / span 2; }
+}
+
+/* ---------- Bolão: todos os passos no mesmo tipo de caixa ---------- */
+.pool-section .pool-card {
+  margin: 0 0 16px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.pool-section .pool-card .pool-step,
+.pool-section .pool-templates .pool-step { margin: 0 0 16px; }
+.pool-section .pool-card .pool-config {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.pool-section .pool-card #poolBetsList:not(:empty) { margin-top: 16px; }
+.pool-section .pool-card .pool-footer-actions { margin: 0; }
+.pool-section .pool-card .pool-summary:not(:empty) { margin-bottom: 16px; }
+.pool-section .pool-card .pool-conference:not([hidden]) { margin-top: 16px; }
+@media (max-width: 600px) {
+  .pool-section .pool-card { padding: 16px; }
+}
