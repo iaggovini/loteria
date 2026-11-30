@@ -4,6 +4,7 @@
  */
 import { getClient, PASSWORD_RULES, friendlyError } from './auth.js';
 import { showToast } from './ui.js';
+import { FAVORITES_LIMIT } from './favorites.js';
 
 const $ = (id) => document.getElementById(id);
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -74,7 +75,7 @@ async function loadCloudSummary(supabase) {
   ]);
   $('accountFavorites').textContent = fav.error
     ? 'Indisponível'
-    : `${fav.count ?? 0} de 20`;
+    : `${fav.count ?? 0} de ${FAVORITES_LIMIT}`;
   if (pool.error) {
     $('accountPool').textContent = 'Indisponível';
   } else if (!pool.data) {
