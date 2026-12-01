@@ -1796,6 +1796,11 @@ section { scroll-margin-top: 96px; }
   overflow: hidden;
 }
 .hero-jackpot[hidden] { display: none; }
+/* Enquanto carrega, o quadro já ocupa o espaço final (evita a página pular). */
+.hero-jackpot.is-loading { min-height: 340px; }
+.hero .hero-jackpot.is-loading .jackpot-value { width: 75%; margin-top: 10px; }
+.hero .hero-jackpot.is-loading .jackpot-date { width: 55%; margin-top: 14px; }
+@media (max-width: 370px) { .hero-jackpot.is-loading { min-height: 400px; } }
 .hero .hero-jackpot p { margin: 0; color: inherit; max-width: none; line-height: 1.4; font-size: 0.95rem; }
 
 .hero .hero-jackpot .jackpot-kicker { display: flex; align-items: center; gap: 8px; font-weight: 700; }
@@ -1816,7 +1821,7 @@ section { scroll-margin-top: 96px; }
 .jackpot-primary { border: 0; }
 
 /* Cards de próximos sorteios */
-.section-link { color: var(--primary); font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+.section-link { display: inline-flex; align-items: center; min-height: 28px; color: var(--primary); font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
 .section-link:hover { text-decoration: underline; }
 
 .draw-label { color: var(--muted); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -1867,7 +1872,9 @@ section { scroll-margin-top: 96px; }
   transition: color 0.2s ease;
 }
 .footer-link:hover { color: var(--text); }
-.footer-col a, .footer-col .footer-link { font-size: 0.95rem; line-height: 1.5; }
+.footer-col a, .footer-col .footer-link { display: inline-flex; align-items: center; min-height: 28px; font-size: 0.95rem; line-height: 1.5; }
+.footer-col { gap: 5px; }
+.footer-col h3 { margin-bottom: 5px; }
 
 @media (max-width: 900px) {
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -2880,7 +2887,7 @@ select { border-radius: var(--radius-sm); background: var(--surface); border-col
 .result-next-label { color: var(--muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .result-next-prize { margin-top: 4px !important; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
 .result-next-meta { margin-top: 2px !important; color: var(--muted); font-size: 0.9rem; }
-.result-next a { display: inline-block; margin-top: 10px; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
+.result-next a { display: inline-flex; align-items: center; min-height: 28px; margin-top: 6px; color: var(--primary); font-size: 0.88rem; font-weight: 600; }
 .result-next a:hover { text-decoration: underline; }
 
 /* Estatísticas: "Mais sorteadas" à esquerda, as outras duas empilhadas à direita */

@@ -126,7 +126,9 @@ function renderHeroJackpot() {
   const best = Object.values(latestByModality)
     .filter((d) => d && formatPrize(d.nextPrize))
     .sort((a, b) => Number(b.nextPrize) - Number(a.nextPrize))[0];
-  if (!best) return null;
+  box.classList.remove('is-loading');
+  box.removeAttribute('aria-busy');
+  if (!best) { box.hidden = true; return null; }
   const mod = MODALITIES[best.modalityId];
   const instant = drawInstant(best.nextDate);
   box.dataset.accent = mod.id;

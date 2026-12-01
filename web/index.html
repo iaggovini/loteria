@@ -76,7 +76,11 @@
             <a class="secondary" href="#simulador">Montar uma aposta</a>
           </div>
         </div>
-        <aside class="hero-jackpot" id="heroJackpot" aria-label="Maior prêmio da semana" hidden></aside>
+        <aside class="hero-jackpot is-loading" id="heroJackpot" aria-label="Maior prêmio da semana" aria-busy="true">
+          <p class="jackpot-label">Maior prêmio da semana</p>
+          <p class="jackpot-value draw-skeleton" aria-hidden="true">&nbsp;</p>
+          <p class="jackpot-date draw-skeleton" aria-hidden="true">&nbsp;</p>
+        </aside>
       </section>
 
       <section id="modalidades">
