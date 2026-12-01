@@ -139,15 +139,6 @@ export function goTo(id) {
   else location.hash = id;
 }
 
-export function setLoading(container, message = 'Carregando…') {
-  if (!container) return;
-  const p = document.createElement('p');
-  p.className = 'state-message';
-  p.setAttribute('role', 'status');
-  p.textContent = message;
-  container.replaceChildren(p);
-}
-
 export function setError(container, message) {
   if (!container) return;
   const p = document.createElement('p');

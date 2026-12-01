@@ -1,4 +1,3 @@
-import { formatNumber } from './config.js';
 import { loadFavorites, saveFavorites } from './storage.js';
 import { showToast } from './ui.js';
 

@@ -280,7 +280,7 @@ function toggleNumber(value, button) {
   clearConference();
 }
 
-export function clearSelection() {
+function clearSelection() {
   selected.clear();
   selectedExtra.clear();
   gridLocked = false;

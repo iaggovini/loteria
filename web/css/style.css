@@ -468,10 +468,6 @@ select {
   background: rgba(255, 255, 255, 0.03);
 }
 
-.next-draw a {
-  color: var(--primary);
-  text-decoration: underline;
-}
 
 .balls {
   display: flex;
@@ -1436,7 +1432,6 @@ select {
   header,
 footer,
 .hero,
-#como,
 #modalidades,
 #resultados,
 #estatisticas,
@@ -1770,16 +1765,13 @@ section { scroll-margin-top: 96px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  
 }
 
-.hero .eyebrow { color: var(--primary); font-size: 0.78rem; line-height: 1.4; max-width: none; }
 
 .toast { transform: translateX(-50%) translateY(calc(100% + 48px)); visibility: hidden; transition: transform 0.25s ease, visibility 0.25s; }
 .toast.visible { visibility: visible; transform: translateX(-50%) translateY(0); }
 
 .pool-summary:empty { display: none; }
-.rules-section strong { color: var(--text); }
 
 /* =========================================================
    Próximos sorteios, faixa de resultados e destaque do prêmio
@@ -2248,7 +2240,7 @@ body {
   font-feature-settings: "cv11", "ss01";
   font-size: 15.5px;
 }
-button, input, select, textarea { font-family: inherit; }
+button, input, select { font-family: inherit; }
 h1, h2, h3 { font-weight: 750; }
 h2 { letter-spacing: -0.03em; }
 
@@ -2296,7 +2288,7 @@ h2 { letter-spacing: -0.03em; }
 [data-theme="light"] .draw-badge { background: #fef3c7; color: #92400e; }
 [data-theme="light"] .jackpot-date .draw-badge { background: #fff; }
 [data-theme="light"] .badge-accumulated { background: #fef3c7 !important; color: #92400e !important; }
-[data-theme="light"] .eyebrow, [data-theme="light"] .hero .eyebrow { color: #075985; }
+[data-theme="light"] .eyebrow { color: #075985; }
 [data-theme="light"] .site-footer { background: #ffffff; }
 /* Textos pequenos um pouco maiores */
 .draw-label, .rule-kicker, .stats-range-label { font-size: 0.78rem; }

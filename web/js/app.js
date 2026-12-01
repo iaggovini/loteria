@@ -25,8 +25,7 @@ import {
   applyNumbers,
   getSelectedNumbers,
   getSelectedExtra,
-  parseUrlBet,
-  clearSelection
+  parseUrlBet
 } from './simulator.js';
 import {
   initFavorites,
