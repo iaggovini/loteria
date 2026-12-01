@@ -58,27 +58,23 @@ function initAutoHideHeader(nav) {
   header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 }
 
-// Dois botões de tema: o do topo (sol/lua) e o do rodapé (texto).
+// Botão de tema (sol/lua) no topo.
 export function initThemeToggle(onChange) {
-  const buttons = ['themeToggle', 'themeToggleTop'].map((id) => document.getElementById(id)).filter(Boolean);
-  const text = document.getElementById('themeToggleLabel');
-  if (!buttons.length) return;
+  const btn = document.getElementById('themeToggleTop');
+  if (!btn) return;
   const sync = (theme) => {
     const label = theme === 'dark' ? 'Modo claro' : 'Modo escuro';
-    if (text) text.textContent = label;
-    buttons.forEach((btn) => {
-      btn.setAttribute('aria-label', `Ativar ${label.toLowerCase()}`);
-      if (btn.id === 'themeToggleTop') btn.title = label;
-    });
+    btn.setAttribute('aria-label', `Ativar ${label.toLowerCase()}`);
+    btn.title = label;
   };
   sync(document.documentElement.getAttribute('data-theme') || 'dark');
 
-  buttons.forEach((btn) => btn.addEventListener('click', () => {
+  btn.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme') || 'dark';
     const next = current === 'dark' ? 'light' : 'dark';
     onChange(next);
     sync(next);
-  }));
+  });
 }
 
 // ---------------------------------------------------------------------------
