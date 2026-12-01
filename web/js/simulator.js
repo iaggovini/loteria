@@ -46,13 +46,16 @@ function initMobileBar() {
   const panel = document.querySelector('.sim-panel .sim-group-main') || document.querySelector('.sim-panel');
   if (!bar || !panel || !('IntersectionObserver' in window)) return;
 
-  bar.querySelectorAll('[data-proxy-click]').forEach((btn) => {
+  const buttons = [...bar.querySelectorAll('[data-proxy-click]')];
+  buttons.forEach((btn) => {
     btn.addEventListener('click', () => document.getElementById(btn.dataset.proxyClick)?.click());
   });
 
   const observer = new IntersectionObserver(([entry]) => {
     const below = !entry.isIntersecting && entry.boundingClientRect.top > 0;
     bar.classList.toggle('is-visible', below);
+    bar.setAttribute('aria-hidden', String(!below));
+    buttons.forEach((btn) => btn.setAttribute('tabindex', below ? '0' : '-1'));
     document.body.classList.toggle('has-sim-bar', below);
   });
   observer.observe(panel);

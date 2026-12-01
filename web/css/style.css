@@ -1434,6 +1434,7 @@ footer,
 .hero,
 #modalidades,
 #resultados,
+#premiacoes,
 #estatisticas,
 .compare-section,
 #favoritos,
@@ -1516,7 +1517,7 @@ nav {
   }
 
   #mainNav {
-    order: 3;
+    order: 4;
     border-top: 1px solid var(--border);
     padding-top: 12px;
   }
@@ -1742,13 +1743,13 @@ section { scroll-margin-top: 96px; }
 }
 
 @media (max-width: 960px) {
-  .site-header .topbar { flex-wrap: wrap; }
-  .site-header .menu-toggle { display: grid; place-items: center; order: 2; }
+  .site-header .topbar { flex-wrap: wrap; gap: 8px; }
+  .site-header .menu-toggle { display: grid; place-items: center; order: 3; }
   .site-header .brand { order: 1; margin-right: auto; }
   .site-header .topbar-actions { order: 2; }
   .site-header nav {
     display: none;
-    order: 3;
+    order: 4;
     width: 100%;
     flex-direction: column;
     flex-wrap: nowrap;
@@ -3126,5 +3127,72 @@ select { border-radius: var(--radius-sm); background: var(--surface); border-col
   header.site-header { top: -35px; }
 }
 @media (max-width: 480px) {
+  .topbar-actions { gap: 4px; }
+  .site-header .menu-toggle { min-width: 40px; min-height: 40px; }
   .theme-quick { width: 36px; height: 36px; }
+}
+
+/* ---------- Aba Premiações ---------- */
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.awards-grid[data-count="1"] {
+  grid-template-columns: minmax(0, 760px);
+}
+.award-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.award-head { display: grid; gap: 4px; }
+.award-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.award-title-row .badge { margin: 0; }
+.award-contest { margin: 0; color: var(--muted); font-size: 0.84rem; }
+.award-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.award-fact {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  min-width: 0;
+}
+.award-fact-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.award-fact strong {
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.award-fact-next strong { color: var(--primary); }
+.award-table-wrap { overflow-x: auto; flex: 1; }
+.award-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+@media (max-width: 900px) {
+  .awards-grid,
+  .awards-grid[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .award-card { padding: 16px; }
+  .award-facts { grid-template-columns: 1fr 1fr; }
+  .award-fact-next { grid-column: 1 / -1; }
 }
