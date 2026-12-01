@@ -1,4 +1,4 @@
-import { MODALITIES, DEFAULT_MODALITY, formatNumber } from './config.js';
+import { MODALITIES, DEFAULT_MODALITY, TOP_PRIZE_ODDS, formatNumber } from './config.js';
 import {
   getModality,
   setModality,
@@ -36,6 +36,7 @@ import {
 } from './favorites.js';
 import { initPool, switchPoolModality, addBetToPool, reloadPool, getPoolBetCount } from './pool.js';
 import { initDraws } from './draws.js';
+import { initAwards, renderAwards } from './awards.js';
 import { initAuth } from './auth.js';
 import { initCloud } from './cloud.js';
 import { savePoolRaw } from './storage.js';
@@ -102,16 +103,6 @@ function onModalityChange() {
   renderRules(currentModality);
   renderFavoritesList(handleFavoriteAction);
 }
-
-// Probabilidades oficiais do prêmio principal (aposta simples), conforme a Caixa.
-const TOP_PRIZE_ODDS = {
-  megasena: '50.063.860',
-  lotofacil: '3.268.760',
-  quina: '24.040.016',
-  lotomania: '11.372.635',
-  duplasena: '15.890.700',
-  maismilionaria: '238.360.500',
-};
 
 function renderRules(mod) {
   const rulesEl = document.getElementById('rulesContent');
@@ -363,7 +354,8 @@ function init() {
 
   initCompare();
   applyUrlParams();
-  initDraws({ onSelect: selectModality, onPool: openPoolFor, onResults: showResultsFor });
+  initAwards({ onSelect: selectModality });
+  initDraws({ onSelect: selectModality, onPool: openPoolFor, onResults: showResultsFor, onLoaded: renderAwards });
   initRouter();
 }
 

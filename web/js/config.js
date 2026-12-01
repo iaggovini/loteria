@@ -32,9 +32,9 @@ export const MODALITIES = {
     prizeTiers: [
       { hits: 15, label: '15 acertos' },
       { hits: 14, label: '14 acertos' },
-      { hits: 13, label: '13 acertos' },
-      { hits: 12, label: '12 acertos' },
-      { hits: 11, label: '11 acertos' }
+      { hits: 13, label: '13 acertos', fixed: true },
+      { hits: 12, label: '12 acertos', fixed: true },
+      { hits: 11, label: '11 acertos', fixed: true }
     ]
   },
   quina: {
@@ -114,10 +114,10 @@ export const MODALITIES = {
       { hits: 5, extraHits: 0, label: '5 acertos + 1 ou nenhum trevo' },
       { hits: 4, extraHits: 2, label: '4 acertos + 2 trevos' },
       { hits: 4, extraHits: 0, label: '4 acertos + 1 ou nenhum trevo' },
-      { hits: 3, extraHits: 2, label: '3 acertos + 2 trevos' },
-      { hits: 3, extraHits: 1, label: '3 acertos + 1 trevo' },
-      { hits: 2, extraHits: 2, label: '2 acertos + 2 trevos' },
-      { hits: 2, extraHits: 1, label: '2 acertos + 1 trevo' }
+      { hits: 3, extraHits: 2, label: '3 acertos + 2 trevos', fixed: true },
+      { hits: 3, extraHits: 1, label: '3 acertos + 1 trevo', fixed: true },
+      { hits: 2, extraHits: 2, label: '2 acertos + 2 trevos', fixed: true },
+      { hits: 2, extraHits: 1, label: '2 acertos + 1 trevo', fixed: true }
     ]
   }
 };
@@ -132,6 +132,16 @@ export const MODALITY_COLORS = {
   lotomania: '#c2410c',
   duplasena: '#be185d',
   maismilionaria: '#17724e'
+};
+
+// Probabilidades oficiais do prêmio principal (aposta simples), conforme a Caixa.
+export const TOP_PRIZE_ODDS = {
+  megasena: '50.063.860',
+  lotofacil: '3.268.760',
+  quina: '24.040.016',
+  lotomania: '11.372.635',
+  duplasena: '15.890.700',
+  maismilionaria: '238.360.500'
 };
 
 export function formatNumber(value) {
@@ -163,4 +173,45 @@ export function getExtraPrizeLabel(modality, hits, extraHits) {
   const tier = findPrizeTier(modality, hits, extraHits);
   if (tier) return tier.label;
   return `${hits} acerto${hits === 1 ? '' : 's'} + ${extraHits} trevo${extraHits === 1 ? '' : 's'} (sem prêmio)`;
+}
+
+/** Faixa paga com valor fixo definido pela Caixa (não depende do rateio). */
+export function isFixedPrize(modality, label) {
+  const key = String(label || '').trim().toLowerCase();
+  return Boolean(modality?.prizeTiers?.some((t) => t.fixed && t.label.toLowerCase() === key));
+}
+
+/**
+ * Separa o rateio por sorteio. A Dupla Sena traz as faixas do 1º e do 2º
+ * sorteio em sequência (os nomes se repetem); os outros jogos têm um grupo só.
+ */
+export function groupPrizesByDraw(prizes) {
+  const list = Array.isArray(prizes) ? prizes : [];
+  const groups = [[]];
+  const seen = new Set();
+  for (const p of list) {
+    if (seen.has(p.label)) { groups.push([]); seen.clear(); }
+    seen.add(p.label);
+    groups[groups.length - 1].push(p);
+  }
+  if (groups.length === 1) return [{ title: null, rows: list }];
+  return groups.map((rows, i) => ({ title: `${i + 1}º sorteio`, rows }));
+}
+
+/** Linhas <tr> da tabela de premiação, com título por sorteio e selo de valor fixo. */
+export function prizeTableRows(modality, prizes, escape) {
+  return groupPrizesByDraw(prizes).map(({ title, rows }) => {
+    const head = title ? `<tr class="prize-group"><th colspan="3" scope="colgroup">${escape(title)}</th></tr>` : '';
+    const body = rows.map((p) => {
+      const known = p.winners !== null && p.winners !== undefined;
+      const fixed = isFixedPrize(modality, p.label) ? ' <span class="prize-fixed" title="Valor fixo definido pela Caixa">fixo</span>' : '';
+      return `
+    <tr>
+      <th scope="row">${escape(p.label)}${fixed}</th>
+      <td>${!known ? '<span class="muted">—</span>' : p.winners > 0 ? p.winners.toLocaleString('pt-BR') : '<span class="muted">Nenhum</span>'}</td>
+      <td>${known && p.winners > 0 ? formatMoney(p.value) : '—'}</td>
+    </tr>`;
+    }).join('');
+    return head + body;
+  }).join('');
 }

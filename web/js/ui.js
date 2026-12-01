@@ -84,6 +84,7 @@ export function initThemeToggle(onChange) {
 const TITLES = {
   inicio: 'Turma do Bolão — Resultados, estatísticas e simulador de loterias',
   resultados: 'Resultados e estatísticas — Turma do Bolão',
+  premiacoes: 'Premiações por loteria — Turma do Bolão',
   simulador: 'Simulador de apostas — Turma do Bolão',
   bolao: 'Gerenciador de bolão — Turma do Bolão',
   ajuda: 'Como jogar e dúvidas — Turma do Bolão'

@@ -1938,6 +1938,9 @@ section { scroll-margin-top: 96px; }
 .prize-table thead th:not(:first-child) { text-align: right; }
 .prize-table tbody tr:first-child th, .prize-table tbody tr:first-child td { font-weight: 700; }
 .prize-table tbody th { font-weight: 500; }
+.prize-table .prize-group th { padding-top: 14px; color: var(--muted); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.prize-table .prize-group + tr th, .prize-table .prize-group + tr td { font-weight: 700; }
+.prize-fixed { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 0.7rem; font-weight: 600; vertical-align: 1px; }
 .result-places-title { margin: 14px 0 6px; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
 .result-places { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .result-places li { padding: 3px 10px; border-radius: 999px; background: var(--surface-2); font-size: 0.82rem; }

@@ -206,7 +206,7 @@ function updateCountdowns() {
   });
 }
 
-export async function initDraws({ onSelect, onPool, onResults } = {}) {
+export async function initDraws({ onSelect, onPool, onResults, onLoaded } = {}) {
   document.addEventListener('click', (event) => {
     const results = event.target.closest('[data-show-results]');
     if (results) { onResults?.(results.dataset.showResults); return; }
@@ -233,4 +233,5 @@ export async function initDraws({ onSelect, onPool, onResults } = {}) {
   updateCountdowns();
   clearInterval(timer);
   timer = setInterval(updateCountdowns, 30000);
+  onLoaded?.(latestByModality);
 }

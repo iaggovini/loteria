@@ -1,4 +1,4 @@
-import { formatNumber, formatMoney, MODALITY_COLORS } from './config.js';
+import { formatNumber, formatMoney, MODALITY_COLORS, MODALITIES, prizeTableRows } from './config.js';
 import { loadInitialHistory, loadMoreHistory, fetchContestsCached } from './api.js';
 import { renderStats } from './stats.js';
 import { showToast } from './ui.js';
@@ -246,12 +246,7 @@ function featuredDetails(result) {
   const places = Array.isArray(result.winnerPlaces) ? result.winnerPlaces : [];
   if (!prizes.length && !result.locality) return '';
 
-  const rows = prizes.map((p) => `
-    <tr>
-      <th scope="row">${escapeHtml(p.label)}</th>
-      <td>${p.winners ? p.winners.toLocaleString('pt-BR') : '<span class="muted">Nenhum</span>'}</td>
-      <td>${p.winners ? formatMoney(p.value) : '—'}</td>
-    </tr>`).join('');
+  const rows = prizeTableRows(MODALITIES[result.modalityId], prizes, escapeHtml);
 
   const placeList = places.slice(0, 6).map((p) => {
     const where = p.online ? 'Canal eletrônico' : [p.city, p.uf].filter(Boolean).join('/');

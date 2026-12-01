@@ -47,6 +47,7 @@
       </button>
       <nav id="mainNav" aria-label="Principal">
         <a href="#resultados">Resultados</a>
+        <a href="#premiacoes">Premiações</a>
         <a href="#simulador">Simulador</a>
         <a href="#bolao">Bolão</a>
         <a href="#como-jogar">Ajuda</a>
@@ -270,6 +271,23 @@
           <button type="button" id="btnCompare">Comparar</button>
         </div>
         <div id="compareResult" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <div class="view" data-view="premiacoes" hidden>
+      <section id="premiacoes" class="awards-section">
+        <div class="section-head">
+          <div>
+            <h2>Premiações por loteria</h2>
+            <p class="section-lead">Valores pagos no último concurso, faixas de acerto, ganhadores e custo da aposta simples.</p>
+          </div>
+          <a class="section-link" href="https://loterias.caixa.gov.br/Paginas/default.aspx" target="_blank" rel="noopener noreferrer">Conferir no site oficial ↗</a>
+        </div>
+        <div class="game-tabs awards-tabs" id="awardsTabs" role="group" aria-label="Filtrar premiações por jogo"></div>
+        <div class="awards-grid" id="awardsGrid" aria-live="polite">
+          <p class="state-message" role="status">Carregando premiações…</p>
+        </div>
+        <p class="stats-note">Os valores por faixa variam a cada concurso conforme a arrecadação e a quantidade de ganhadores (exceto faixas de valor fixo definidas pela Caixa).</p>
       </section>
     </div>
 
@@ -545,6 +563,7 @@
       <nav class="footer-col" aria-label="Ferramentas">
         <h3>Ferramentas</h3>
         <a href="#resultados">Resultados</a>
+        <a href="#premiacoes">Premiações</a>
         <a href="#estatisticas">Estatísticas</a>
         <a href="#comparar">Comparar concursos</a>
         <a href="#simulador">Simulador</a>

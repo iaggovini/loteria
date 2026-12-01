@@ -2,9 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { MODALITIES, findPrizeTier, getPrizeLabel, getExtraPrizeLabel, formatNumber } from '../web/js/config.js';
+import { MODALITIES, TOP_PRIZE_ODDS, findPrizeTier, getPrizeLabel, getExtraPrizeLabel, formatNumber, groupPrizesByDraw, prizeTableRows, isFixedPrize } from '../web/js/config.js';
 import { normalizeContest } from '../web/js/api.js';
 import { formatPrize } from '../web/js/draws.js';
+import { buildAwardRows } from '../web/js/awards.js';
 
 const mega = MODALITIES.megasena;
 const mais = MODALITIES.maismilionaria;
@@ -90,4 +91,32 @@ test('dados de reserva (web/data) estão válidos para todas as modalidades', ()
       assert.ok(list[i - 1].contest > list[i].contest, `${mod.id}: concursos fora de ordem`);
     }
   }
+});
+
+test('TOP_PRIZE_ODDS cobre todas as modalidades e buildAwardRows usa fallback das faixas', () => {
+  for (const mod of Object.values(MODALITIES)) {
+    assert.ok(TOP_PRIZE_ODDS[mod.id], `${mod.id}: sem probabilidade cadastrada`);
+    const fallback = buildAwardRows(mod, null);
+    assert.equal(fallback.length, mod.prizeTiers.length);
+    assert.equal(fallback[0].winners, null);
+  }
+  const sample = [{ label: 'Sena', winners: 2, value: 1000000 }];
+  assert.deepEqual(buildAwardRows(mega, { prizes: sample }), sample);
+});
+
+test('rateio da Dupla Sena é separado por sorteio e faixas fixas são reconhecidas', () => {
+  const dupla = MODALITIES.duplasena;
+  const prizes = ['6 acertos', '5 acertos', '4 acertos', '3 acertos', '6 acertos', '5 acertos', '4 acertos', '3 acertos']
+    .map((label, i) => ({ label, winners: i, value: 10 }));
+  const groups = groupPrizesByDraw(prizes);
+  assert.deepEqual(groups.map((g) => [g.title, g.rows.length]), [['1º sorteio', 4], ['2º sorteio', 4]]);
+  assert.deepEqual(groupPrizesByDraw(prizes.slice(0, 4)).map((g) => g.title), [null]);
+  const html = prizeTableRows(dupla, prizes, String);
+  assert.equal((html.match(/class="prize-group"/g) || []).length, 2);
+
+  const loto = MODALITIES.lotofacil;
+  assert.ok(isFixedPrize(loto, '11 acertos') && isFixedPrize(loto, '13 acertos'));
+  assert.ok(!isFixedPrize(loto, '14 acertos') && !isFixedPrize(loto, '15 acertos'));
+  assert.ok(isFixedPrize(mais, '2 acertos + 1 trevo') && !isFixedPrize(mais, '4 acertos + 2 trevos'));
+  assert.ok(!isFixedPrize(mega, '4 acertos'));
 });
